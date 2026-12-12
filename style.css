@@ -56,7 +56,7 @@ h2{
 }
 
 #home{
-    min-height: 120vh;
+    min-height: 200vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
