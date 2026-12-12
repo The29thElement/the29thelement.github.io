@@ -1,0 +1,151 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-color: #008080 #001515;
+}
+
+body {
+    font-family: 'Courier New', Courier, monospace;
+    line-height: 1.6;
+    background-color: #000000;
+    color: #ffffff;
+    text-align: center;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    position: sticky;
+    top: 0;
+    background-color: rgba(0, 15, 15, 0.9);
+    z-index: 1000;
+}
+
+nav ul{
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+header a{
+    display: inline-block;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.5s ease, color 0.5s ease;
+}
+header a:hover{
+    transform: translateY(-2px); 
+    color: #ffffff;
+}
+
+main{
+    margin: 0 auto;
+    
+}
+
+h2{
+    font-size: 1.8rem;
+    margin-bottom: 1.25rem;
+}
+
+#home{
+    min-height: 120vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-top: none;
+    background-image: url("Assets/images/space.png");
+}
+
+#home h1{
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+    background-color: #000000;
+    padding: 0.5rem 1rem;
+    min-height: 1.4em;
+}
+#home h1::after {
+    content: "|";
+    color: #008080;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+#home p{
+    font-size: 1.2rem;
+    color: #dddddd;
+    background-color: #000000;
+    padding: 0.5rem 1rem;
+}
+
+a{
+    display: inline-block;
+    color:#008080;
+    transition: transform 0.5s ease, color 0.5s ease;
+}
+
+a:hover{
+    transform: translateY(-2px); 
+    color: #00afaf;
+}
+
+#about ul, #contact ul{
+    list-style-position: inside;
+    margin-top: 0.75rem;
+}
+
+section {
+    padding: 5rem 0;
+    border-top: 3px solid #2a2a2a;
+}
+
+.project-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+
+}
+.project-grid article{
+    background-color: #121212;
+    border: 3px solid #2a2a2a;
+    padding: 1.5rem;
+    border-radius: 8px;
+    transition: transform 0.5s ease, border-color 0.5s ease;
+}
+.project-grid article:hover{
+    transform: translateY(-5px); 
+    border-color: #008080;
+}
+.project-grid img{
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+.project-grid h3{
+    margin-bottom: 0.5rem;
+}
+.project-grid a{
+    display: inline-block;
+    margin: 0.75rem 0.5rem 0;
+}
+footer{
+    padding:2rem 1rem;
+    border-top: 3px solid #2a2a2a;
+}
