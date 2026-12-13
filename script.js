@@ -42,6 +42,6 @@ typeLoop();
 
 const yearSpan = document.querySelector("#year")
 if(yearSpan) {
-    const year = new Date().getFullYear;
+    const year = new Date().getFullYear();
     yearSpan.textContent = year;
 }
