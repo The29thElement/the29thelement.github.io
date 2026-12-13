@@ -16,6 +16,11 @@ body {
     color: #ffffff;
     text-align: center;
 }
+/*for highlighted text*/
+::selection{
+    background-color: #00afaf;
+    color: #000000;
+}
 /*for the header at the top of the page*/
 header {
     display: flex;
