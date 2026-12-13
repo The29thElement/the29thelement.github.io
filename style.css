@@ -16,7 +16,7 @@ body {
     color: #ffffff;
     text-align: center;
 }
-
+/*for the header at the top of the page*/
 header {
     display: flex;
     justify-content: space-between;
@@ -27,13 +27,6 @@ header {
     background-color: rgba(0, 15, 15, 0.9);
     z-index: 1000;
 }
-
-nav ul{
-    list-style: none;
-    display: flex;
-    gap: 2rem;
-}
-
 header a{
     display: inline-block;
     text-decoration: none;
@@ -44,22 +37,27 @@ header a:hover{
     transform: translateY(-2px); 
     color: #ffffff;
 }
-
+/*basic stuff*/
 main{
     margin: 0 auto;
-    
 }
 
 h2{
     font-size: 1.8rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 0.25rem;
 }
 
+nav ul{
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+/*there were some shenanigains with this one*/
 #home{
     min-height: 200vh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     background-size: cover;
     background-position: center;
@@ -67,7 +65,6 @@ h2{
     border-top: none;
     background-image: url("Assets/images/space.png");
 }
-
 #home h1{
     font-size: 2.5rem;
     margin-bottom: 0.75rem;
@@ -80,39 +77,47 @@ h2{
     color: #008080;
     animation: blink 1s step-end infinite;
 }
-
 @keyframes blink {
     50% { opacity: 0; }
 }
-
 #home p{
     font-size: 1.2rem;
     color: #dddddd;
     background-color: #000000;
     padding: 0.5rem 1rem;
 }
-
+/*more title shenanigains*/
+.hero-text{
+    position: sticky;
+    top: 40vh;
+    margin-top: 28vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/*links*/
 a{
     display: inline-block;
     color:#008080;
     transition: transform 0.5s ease, color 0.5s ease;
 }
-
 a:hover{
     transform: translateY(-2px); 
     color: #00afaf;
 }
-
+/*for the lists*/
 #about ul, #contact ul{
     list-style-position: inside;
-    margin-top: 0.75rem;
 }
-
+/*its for the sections (wow) (shocking)*/
 section {
-    padding: 5rem 0;
+    padding: 5rem;
     border-top: 3px solid #2a2a2a;
 }
-
+section p{
+    margin-bottom: 0.5rem;
+}
+/*this is for the individual project cards that link to their own pages*/
 .project-grid{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -126,6 +131,7 @@ section {
     padding: 1.5rem;
     border-radius: 8px;
     transition: transform 0.5s ease, border-color 0.5s ease;
+    position: relative;
 }
 .project-grid article:hover{
     transform: translateY(-5px); 
@@ -145,7 +151,52 @@ section {
     display: inline-block;
     margin: 0.75rem 0.5rem 0;
 }
+/*making the cards link*/
+.card-link::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.card-link:hover{
+    transform: none;
+}
+.project-grid a:not(.card-link){
+    position:relative;
+    z-index: 2;
+}
+/*what do you think this is for*/
 footer{
     padding:2rem 1rem;
     border-top: 3px solid #2a2a2a;
+}
+/*for blog posts and projects*/
+.post-content{
+    text-align: left;
+    max-width: 70ch;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+.post-content p{
+    margin-bottom: 1.25rem;
+    line-height: 1.8;
+}
+.post-content h2, .post-content h3{
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+}
+.post-content ul, .post-content ol{
+    padding-left: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+.post-content img{
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin: 1.5rem 0;
+}
+.post-content code{
+    background-color: #1a1a1a;
+    color: #00afaf;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
 }

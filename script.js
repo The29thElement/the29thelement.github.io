@@ -9,31 +9,39 @@ let letterIdx = 0;
 let isDeleting = false;
 
 function typeLoop() {
-    const currentPhrase = phrases[phraseIdx]
-    let delay = 100;
+    if (heroTitle) {
+        const currentPhrase = phrases[phraseIdx]
+        let delay = 100;
 
-    if(!isDeleting) {
-        heroTitle.textContent = currentPhrase.substring(0, letterIdx + 1);
-        letterIdx++;
-        delay = 50 + 100 * Math.random();
+        if(!isDeleting) {
+            heroTitle.textContent = currentPhrase.substring(0, letterIdx + 1);
+            letterIdx++;
+            delay = 50 + 100 * Math.random();
 
-        if(letterIdx === currentPhrase.length) {
-            isDeleting = !isDeleting;
-            delay = 1500;
+            if(letterIdx === currentPhrase.length) {
+                isDeleting = !isDeleting;
+                delay = 1500;
+            }
+
         }
+        else if(isDeleting) {
+            heroTitle.textContent = currentPhrase.substring(0, letterIdx - 1);
+            letterIdx--;
+            delay = 50;
 
-    }
-    else if(isDeleting) {
-        heroTitle.textContent = currentPhrase.substring(0, letterIdx - 1);
-        letterIdx--;
-        delay = 50;
-
-        if(letterIdx === 0) {
-            isDeleting = !isDeleting;
-            phraseIdx = (phraseIdx + 1) % phrases.length;
-            delay = 500;
+            if(letterIdx === 0) {
+                isDeleting = !isDeleting;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                delay = 500;
+            }
         }
+        setTimeout(typeLoop, delay)
     }
-    setTimeout(typeLoop, delay)
 }
 typeLoop();
+
+const yearSpan = document.querySelector("#year")
+if(yearSpan) {
+    const year = new Date().getFullYear;
+    yearSpan.textContent = year;
+}
