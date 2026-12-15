@@ -95,7 +95,6 @@ nav ul{
 .hero-text{
     position: sticky;
     top: 40vh;
-    margin-top: 28vh;
     display: flex;
     flex-direction: column;
     align-items: center;
